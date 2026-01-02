@@ -86,3 +86,6 @@ Visit `/cinematic-generator` in your Next.js app to:
 - Make sure you have API credits available
 - Generated images are saved locally in `public/cinematic/`
 
+
+
+
