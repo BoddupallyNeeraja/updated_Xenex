@@ -114,12 +114,20 @@ export default function DesignProcess() {
           <p className="text-white/70 mb-8 text-lg">
             Every great build starts with a vision. Let's begin your story.
           </p>
-          <Link
-            href="/contact"
-            className="btn-primary inline-block"
-          >
-            Begin Your Build
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/products"
+              className="btn-secondary inline-block"
+            >
+              View Our Products
+            </Link>
+            <Link
+              href="/contact"
+              className="btn-primary inline-block"
+            >
+              Begin Your Build
+            </Link>
+          </div>
         </div>
       </section>
     </div>

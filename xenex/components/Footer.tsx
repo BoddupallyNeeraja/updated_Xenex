@@ -43,12 +43,17 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4 text-lg">Connect</h4>
             <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <svg className="w-5 h-5 text-xenex-red" fill="currentColor" viewBox="0 0 20 20">
+              <a
+                href="https://www.justdial.com/Hyderabad/Xenex-Automotive-Pvt-Ltd-Opposite-Hdfc-Bank-Kavuri-Hills-Madhapur/040PXX40-XX40-140714113633-V5Y4_BZDET"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-3 text-white/70 hover:text-xenex-red text-sm transition-colors duration-300 group"
+              >
+                <svg className="w-5 h-5 text-xenex-red group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-white/70 text-sm">Hyderabad, India</span>
-              </div>
+                <span>Hyderabad, India</span>
+              </a>
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"

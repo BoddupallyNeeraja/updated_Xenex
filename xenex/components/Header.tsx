@@ -1,12 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -19,12 +21,18 @@ export default function Header() {
 
   const navLinks = [
     { href: '/', label: 'Home' },
+    { 
+      href: '/products', 
+      label: 'Products',
+      submenu: [
+        { href: '/products/xenex', label: 'XENEX' },
+        { href: '/products/xdrive', label: 'XDRIVE' }
+      ]
+    },
+    { href: '/builds', label: 'Cars' },
     { href: '/about', label: 'About' },
-    { href: '/builds', label: 'Builds' },
-    { href: '/film-cars', label: 'Film Cars' },
-    { href: '/design-process', label: 'Products' },
-    { href: '/gallery', label: 'Gallery' },
     { href: '/media', label: 'Media' },
+    { href: '/gallery', label: 'Gallery' },
     { href: '/contact', label: 'Contact' },
   ];
 
@@ -36,28 +44,70 @@ export default function Header() {
         <div className="flex items-center justify-between">
           <Link 
             href="/" 
-            className="text-3xl font-bold font-display text-xenex-red group transition-all duration-300 hover:animate-pulse-red relative"
+            className="group transition-all duration-300 hover:opacity-80 relative block"
           >
-            XENEX
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-xenex-red group-hover:w-full transition-all duration-300"></span>
+            <Image
+              src="/xenex-logo.png"
+              alt="XENEX Logo"
+              width={150}
+              height={50}
+              className="h-12 w-auto object-contain"
+              style={{ background: 'transparent' }}
+              priority
+            />
           </Link>
           
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (link.submenu && link.submenu.some(sub => pathname === sub.href));
+              const hasSubmenu = link.submenu && link.submenu.length > 0;
+              
               return (
-                <Link
+                <div
                   key={link.href}
-                  href={link.href}
-                  className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 ${
-                    isActive
-                      ? 'text-xenex-red bg-xenex-gray border border-xenex-red/30'
-                      : 'text-white/80 hover:text-xenex-red hover:bg-xenex-gray/50'
-                  }`}
+                  className="relative group"
+                  onMouseEnter={() => hasSubmenu && setOpenSubmenu(link.href)}
+                  onMouseLeave={() => hasSubmenu && setOpenSubmenu(null)}
                 >
-                  {link.label}
-                </Link>
+                  <Link
+                    href={link.href}
+                    className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 flex items-center ${
+                      isActive
+                        ? 'text-xenex-red bg-xenex-gray border border-xenex-red/30'
+                        : 'text-white/80 hover:text-xenex-red hover:bg-xenex-gray/50'
+                    }`}
+                  >
+                    {link.label}
+                    {hasSubmenu && (
+                      <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    )}
+                  </Link>
+                  
+                  {/* Submenu Dropdown */}
+                  {hasSubmenu && openSubmenu === link.href && (
+                    <div className="absolute top-full left-0 mt-2 w-48 bg-xenex-gray rounded-lg shadow-lg border border-xenex-red/30 overflow-hidden z-50 animate-fade-in">
+                      {link.submenu?.map((subLink) => {
+                        const isSubActive = pathname === subLink.href;
+                        return (
+                          <Link
+                            key={subLink.href}
+                            href={subLink.href}
+                            className={`block px-4 py-3 text-sm font-semibold transition-all duration-300 ${
+                              isSubActive
+                                ? 'text-xenex-red bg-xenex-dark'
+                                : 'text-white/80 hover:text-xenex-red hover:bg-xenex-dark/50'
+                            }`}
+                          >
+                            {subLink.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
@@ -82,20 +132,62 @@ export default function Header() {
         {isMenuOpen && (
           <div className="lg:hidden mt-4 pb-4 space-y-2 animate-fade-in">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = pathname === link.href || (link.submenu && link.submenu.some(sub => pathname === sub.href));
+              const hasSubmenu = link.submenu && link.submenu.length > 0;
+              const isSubmenuOpen = openSubmenu === link.href;
+              
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg transition-all duration-300 ${
-                    isActive
-                      ? 'text-xenex-red bg-xenex-gray border border-xenex-red/30'
-                      : 'text-white/80 hover:text-xenex-red hover:bg-xenex-gray/50'
-                  }`}
-                >
-                  {link.label}
-                </Link>
+                <div key={link.href}>
+                  <div className="flex items-center justify-between">
+                    <Link
+                      href={link.href}
+                      onClick={() => !hasSubmenu && setIsMenuOpen(false)}
+                      className={`flex-1 block px-4 py-3 rounded-lg transition-all duration-300 ${
+                        isActive
+                          ? 'text-xenex-red bg-xenex-gray border border-xenex-red/30'
+                          : 'text-white/80 hover:text-xenex-red hover:bg-xenex-gray/50'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                    {hasSubmenu && (
+                      <button
+                        onClick={() => setOpenSubmenu(isSubmenuOpen ? null : link.href)}
+                        className="px-4 py-3 text-white/80 hover:text-xenex-red transition-colors"
+                      >
+                        <svg 
+                          className={`w-5 h-5 transition-transform ${isSubmenuOpen ? 'rotate-180' : ''}`} 
+                          fill="none" 
+                          stroke="currentColor" 
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
+                  {hasSubmenu && isSubmenuOpen && (
+                    <div className="ml-4 mt-2 space-y-1">
+                      {link.submenu?.map((subLink) => {
+                        const isSubActive = pathname === subLink.href;
+                        return (
+                          <Link
+                            key={subLink.href}
+                            href={subLink.href}
+                            onClick={() => setIsMenuOpen(false)}
+                            className={`block px-4 py-2 rounded-lg transition-all duration-300 ${
+                              isSubActive
+                                ? 'text-xenex-red bg-xenex-gray/50 border border-xenex-red/30'
+                                : 'text-white/70 hover:text-xenex-red hover:bg-xenex-gray/30'
+                            }`}
+                          >
+                            {subLink.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
