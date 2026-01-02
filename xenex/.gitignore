@@ -34,6 +34,22 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Large video files (exceed GitHub's 100MB limit)
+*.mov
+*.MOV
+xdrive video.mov
+public/xdrive-video.mov
+**/*.mov
+**/*.MOV
+
+# Large media files
+*.mp4
+*.MP4
+video*.mp4
+WhatsApp Video*.mp4
+public/video*.mp4
+public/hero-video.mp4
+
 
 
 
