@@ -21,6 +21,11 @@ const rajdhani = Rajdhani({
 export const metadata: Metadata = {
   title: "XENEX - We don't modify cars. We create characters.",
   description: "Premium car transformation and cinematic builds. Crafting characters, not just modifications.",
+  icons: {
+    icon: '/x-logo.jpg',
+    shortcut: '/x-logo.jpg',
+    apple: '/x-logo.jpg',
+  },
 };
 
 export default function RootLayout({

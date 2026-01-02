@@ -38,22 +38,72 @@ export default function Header() {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-xenex-dark/98 backdrop-blur-md shadow-lg border-b border-xenex-red/20' : 'bg-xenex-dark/95 backdrop-blur-sm'
-    }`}>
+      isScrolled ? 'border-b border-xenex-red/20' : ''
+    }`} style={{ 
+      backgroundColor: '#000000',
+      background: '#000000',
+      boxShadow: 'none',
+      textShadow: 'none',
+      filter: 'none',
+      WebkitFilter: 'none',
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none'
+    }}>
       <nav className="container mx-auto px-4 md:px-6 py-4">
         <div className="flex items-center justify-between">
           <Link 
             href="/" 
             className="group transition-all duration-300 hover:opacity-80 relative block"
+            style={{
+              background: '#000000',
+              backgroundColor: '#000000',
+              border: 'none',
+              outline: 'none',
+              boxShadow: 'none',
+              textShadow: 'none',
+              filter: 'none',
+              WebkitFilter: 'none',
+              backdropFilter: 'none',
+              WebkitBackdropFilter: 'none',
+              borderRadius: '50%',
+              width: '56px',
+              height: '56px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              overflow: 'hidden',
+              position: 'relative'
+            }}
           >
             <Image
-              src="/xenex-logo.png"
+              src="/x-logo.jpg"
               alt="XENEX Logo"
-              width={150}
-              height={50}
-              className="h-12 w-auto object-contain"
-              style={{ background: 'transparent' }}
+              width={80}
+              height={80}
+              className="h-16 w-16 md:h-20 md:w-20"
+              style={{ 
+                background: '#000000',
+                backgroundColor: '#000000',
+                backdropFilter: 'none',
+                WebkitBackdropFilter: 'none',
+                filter: 'none',
+                WebkitFilter: 'none',
+                mixBlendMode: 'normal',
+                imageRendering: 'crisp-edges',
+                WebkitImageRendering: 'crisp-edges',
+                objectFit: 'cover',
+                objectPosition: 'center',
+                border: 'none',
+                outline: 'none',
+                boxShadow: 'none',
+                textShadow: 'none',
+                borderRadius: '50%',
+                position: 'absolute',
+                width: '100%',
+                height: '100%'
+              }}
               priority
+              unoptimized
             />
           </Link>
           

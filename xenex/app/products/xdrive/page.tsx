@@ -72,14 +72,21 @@ export default function XDriveProduct() {
             </p>
           </div>
 
+          {/* XDRIVE Video */}
           <div className="relative aspect-video rounded-xl overflow-hidden shadow-card mb-12 group">
-            <Image
-              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&h=675&fit=crop"
-              alt="XDRIVE Performance"
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 border-2 border-xenex-red/30 group-hover:border-xenex-red transition-colors duration-300 rounded-xl" />
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
+              poster="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&h=675&fit=crop"
+            >
+              <source src="/xdrive-video.mov" type="video/quicktime" />
+              <source src="/xdrive video.mov" type="video/quicktime" />
+              Your browser does not support the video tag.
+            </video>
+            <div className="absolute inset-0 border-2 border-xenex-red/30 group-hover:border-xenex-red transition-colors duration-300 rounded-xl pointer-events-none" />
           </div>
         </div>
       </section>
