@@ -46,6 +46,17 @@ export default function Builds() {
       quote: "Performance meets artistry. <span className=\"text-xenex-red\">XENEX</span> created something truly special.",
       owner: "Priya M.",
       specs: { power: "900 HP", torque: "1000 Nm", topSpeed: "380 km/h", acceleration: "2.4s" }
+    },
+    {
+      id: 5,
+      name: "Akhanda Roxx",
+      tag: "Film Cars",
+      before: "/akhanda-roxx-poster.jpg",
+      after: "/akhanda-roxx-poster.jpg",
+      vision: "Featured in the blockbuster film Akhanda 2 - A character that commands the screen",
+      quote: "The <span className=\"text-xenex-red\">XENEX</span> build for Akhanda 2 didn't just appear on screen—it became an icon. Every detail was crafted for cinematic impact.",
+      owner: "Film Production - Akhanda 2",
+      specs: { power: "Custom Build", torque: "Film Spec", topSpeed: "Screen Ready", acceleration: "Cinematic" }
     }
   ];
 
@@ -91,33 +102,47 @@ export default function Builds() {
                   </p>
                 </div>
 
-                {/* Before & After */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                  <div className="group">
-                    <h3 className="text-sm text-white/60 uppercase tracking-wider mb-3 font-bold">Before</h3>
-                    <div className="relative aspect-video rounded-xl overflow-hidden shadow-card group-hover:shadow-red-glow transition-all duration-300">
-                      <Image
-                        src={build.before}
-                        alt={`${build.name} - Before`}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 border-2 border-xenex-gray group-hover:border-xenex-red transition-colors duration-300 rounded-xl" />
-                    </div>
-                  </div>
-                  <div className="group">
-                    <h3 className="text-sm text-white/60 uppercase tracking-wider mb-3 font-bold">After</h3>
+                {/* Before & After / Single Image for Film Cars */}
+                {build.tag === "Film Cars" ? (
+                  <div className="mb-8">
                     <div className="relative aspect-video rounded-xl overflow-hidden shadow-card group-hover:shadow-red-glow transition-all duration-300">
                       <Image
                         src={build.after}
-                        alt={`${build.name} - After`}
+                        alt={build.name}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 border-2 border-xenex-red transition-colors duration-300 rounded-xl" />
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div className="group">
+                      <h3 className="text-sm text-white/60 uppercase tracking-wider mb-3 font-bold">Before</h3>
+                      <div className="relative aspect-video rounded-xl overflow-hidden shadow-card group-hover:shadow-red-glow transition-all duration-300">
+                        <Image
+                          src={build.before}
+                          alt={`${build.name} - Before`}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 border-2 border-xenex-gray group-hover:border-xenex-red transition-colors duration-300 rounded-xl" />
+                      </div>
+                    </div>
+                    <div className="group">
+                      <h3 className="text-sm text-white/60 uppercase tracking-wider mb-3 font-bold">After</h3>
+                      <div className="relative aspect-video rounded-xl overflow-hidden shadow-card group-hover:shadow-red-glow transition-all duration-300">
+                        <Image
+                          src={build.after}
+                          alt={`${build.name} - After`}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 border-2 border-xenex-red transition-colors duration-300 rounded-xl" />
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 {/* Quote */}
                 <div className="bg-xenex-gray rounded-xl p-8 border-l-4 border-xenex-red shadow-card">

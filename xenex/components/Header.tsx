@@ -29,7 +29,13 @@ export default function Header() {
         { href: '/products/xdrive', label: 'XDRIVE' }
       ]
     },
-    { href: '/builds', label: 'Cars' },
+    { 
+      href: '/builds', 
+      label: 'Cars',
+      submenu: [
+        { href: '/film-cars', label: 'Film Cars' }
+      ]
+    },
     { href: '/about', label: 'About' },
     { href: '/media', label: 'Media' },
     { href: '/gallery', label: 'Gallery' },
@@ -55,24 +61,18 @@ export default function Header() {
             href="/" 
             className="group transition-all duration-300 hover:opacity-80 relative block"
             style={{
-              background: '#000000',
-              backgroundColor: '#000000',
-              border: 'none',
-              outline: 'none',
-              boxShadow: 'none',
-              textShadow: 'none',
-              filter: 'none',
-              WebkitFilter: 'none',
-              backdropFilter: 'none',
-              WebkitBackdropFilter: 'none',
+              width: '80px',
+              height: '80px',
+              backgroundColor: '#000',
+              background: '#000',
               borderRadius: '50%',
-              width: '56px',
-              height: '56px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              overflow: 'hidden',
-              position: 'relative'
+              filter: 'none',
+              backdropFilter: 'none',
+              boxShadow: 'none',
+              opacity: 1
             }}
           >
             <Image
@@ -80,27 +80,18 @@ export default function Header() {
               alt="XENEX Logo"
               width={80}
               height={80}
-              className="h-16 w-16 md:h-20 md:w-20"
+              className="object-contain"
               style={{ 
-                background: '#000000',
-                backgroundColor: '#000000',
-                backdropFilter: 'none',
-                WebkitBackdropFilter: 'none',
-                filter: 'none',
-                WebkitFilter: 'none',
-                mixBlendMode: 'normal',
-                imageRendering: 'crisp-edges',
-                WebkitImageRendering: 'crisp-edges',
-                objectFit: 'cover',
-                objectPosition: 'center',
-                border: 'none',
-                outline: 'none',
-                boxShadow: 'none',
-                textShadow: 'none',
-                borderRadius: '50%',
-                position: 'absolute',
                 width: '100%',
-                height: '100%'
+                height: '100%',
+                objectFit: 'contain',
+                filter: 'none',
+                backdropFilter: 'none',
+                boxShadow: 'none',
+                backgroundColor: '#000',
+                background: '#000',
+                opacity: 1,
+                mixBlendMode: 'normal'
               }}
               priority
               unoptimized
