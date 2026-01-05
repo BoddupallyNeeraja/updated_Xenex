@@ -33,7 +33,7 @@ export default function FilmCars() {
     {
       id: 4,
       title: "Guntur Karam",
-      car: "Jeep Rubicon",
+      car: "Guntur Karam",
       description: "Featured vehicle in the Telugu action film Guntur Karam. Custom-built red Jeep Wrangler Rubicon designed for off-road action sequences and dramatic desert scenes.",
       image: "/jeep-rubicon-guntur.jpg",
       category: "Feature Film",

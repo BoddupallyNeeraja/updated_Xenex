@@ -37,15 +37,8 @@ export default function XDriveProduct() {
   return (
     <div className="min-h-screen pt-20 bg-xenex-dark">
       {/* Hero Section */}
-      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[60vh] flex items-center justify-center overflow-hidden bg-xenex-black">
         <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&h=1080&fit=crop"
-            alt="XDRIVE"
-            fill
-            className="object-cover"
-            priority
-          />
           <div className="absolute inset-0 bg-gradient-to-b from-xenex-dark via-xenex-dark/80 to-xenex-dark" />
         </div>
         <div className="relative z-20 text-center px-4 md:px-6">
@@ -72,11 +65,11 @@ export default function XDriveProduct() {
             </p>
           </div>
 
-          {/* XDRIVE Video - Placeholder */}
+          {/* XDRIVE Car Image */}
           <div className="relative aspect-video rounded-xl overflow-hidden shadow-card mb-12 group">
             <Image
-              src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&h=675&fit=crop"
-              alt="XDRIVE Performance"
+              src="/xdrive-car1.jpeg"
+              alt="XDRIVE Custom Toyota Fortuner Legender - Performance Vehicle"
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-110"
             />

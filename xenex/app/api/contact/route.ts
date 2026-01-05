@@ -114,11 +114,27 @@ export async function POST(request: Request): Promise<NextResponse<ContactSubmis
       )
     } catch (dbErr: any) {
       console.error('Unexpected DB error:', dbErr)
+      
+      // Check for connection/DNS errors
+      const errorMessage = dbErr?.message || ''
+      const errorDetails = dbErr?.details || ''
+      
+      let message = 'Failed to save submission'
+      let errorDetail = dbErr?.message || 'Database error'
+      
+      if (errorMessage.includes('ENOTFOUND') || errorMessage.includes('fetch failed') || errorDetails.includes('ENOTFOUND')) {
+        message = 'Database connection failed. Please check your Supabase configuration.'
+        errorDetail = 'Invalid Supabase URL or network error. Verify NEXT_PUBLIC_SUPABASE_URL in your .env.local file matches your Supabase project URL (should be https://ftzbzofhjbcofxssimxr.supabase.co)'
+      } else if (errorMessage.includes('getaddrinfo')) {
+        message = 'Cannot connect to Supabase. Please verify your Supabase URL is correct.'
+        errorDetail = 'DNS lookup failed. Check that NEXT_PUBLIC_SUPABASE_URL in .env.local is set to: https://ftzbzofhjbcofxssimxr.supabase.co'
+      }
+      
       return NextResponse.json(
         {
           success: false,
-          message: 'Failed to save submission',
-          error: dbErr?.message || 'Database error'
+          message,
+          error: errorDetail
         },
         { status: 500 }
       )

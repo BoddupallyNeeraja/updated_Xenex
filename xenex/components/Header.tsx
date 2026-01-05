@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
@@ -21,14 +20,14 @@ export default function Header() {
 
   const navLinks = [
     { href: '/', label: 'Home' },
-    { 
-      href: '/products', 
-      label: 'Products',
-      submenu: [
-        { href: '/products/xenex', label: 'XENEX' },
-        { href: '/products/xdrive', label: 'XDRIVE' }
-      ]
-    },
+        { 
+          href: '/products', 
+          label: 'Products',
+          submenu: [
+            { href: '/products/xenex', label: 'XENEX' },
+            { href: '/products/xdrive', label: 'XDRIVE' }
+          ]
+        },
     { 
       href: '/builds', 
       label: 'Cars',
@@ -57,47 +56,6 @@ export default function Header() {
     }}>
       <nav className="container mx-auto px-4 md:px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link 
-            href="/" 
-            className="group transition-all duration-300 hover:opacity-80 relative block"
-            style={{
-              width: '80px',
-              height: '80px',
-              backgroundColor: '#000',
-              background: '#000',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              filter: 'none',
-              backdropFilter: 'none',
-              boxShadow: 'none',
-              opacity: 1
-            }}
-          >
-            <Image
-              src="/x-logo.jpg"
-              alt="XENEX Logo"
-              width={80}
-              height={80}
-              className="object-contain"
-              style={{ 
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                filter: 'none',
-                backdropFilter: 'none',
-                boxShadow: 'none',
-                backgroundColor: '#000',
-                background: '#000',
-                opacity: 1,
-                mixBlendMode: 'normal'
-              }}
-              priority
-              unoptimized
-            />
-          </Link>
-          
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => {
